@@ -1,0 +1,309 @@
+{
+	"info": {
+		"_postman_id": "06a9e10c-925f-43ba-a012-b05d4df235be",
+		"name": "Merchant Pay PROD",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "17732262"
+	},
+	"item": [
+		{
+			"name": "API TOKEN",
+			"request": {
+				"auth": {
+					"type": "basic",
+					"basic": [
+						{
+							"key": "password",
+							"value": "tnM_6iWrKSIuI2XKwtMSHurfRw8a",
+							"type": "string"
+						},
+						{
+							"key": "username",
+							"value": "yLveRuUOsOlrcjPEY2Ugf8L8hUka",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [
+					{
+						"key": "Cache-Control",
+						"value": "no-cache",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "urlencoded",
+					"urlencoded": [
+						{
+							"key": "grant_type",
+							"value": "client_credentials",
+							"type": "text"
+						},
+						{
+							"key": "scope",
+							"value": "EXT_INT_MVOLA_SCOPE",
+							"type": "text"
+						}
+					]
+				},
+				"url": {
+					"raw": "https://api.mvola.mg/token",
+					"protocol": "https",
+					"host": [
+						"api",
+						"mvola",
+						"mg"
+					],
+					"path": [
+						"token"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "API Merchant Pay",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							"var moment = require('moment');\r",
+							"\r",
+							"// console.log(pm.collectionVariables.get(\"tokenHAuthorization\"))\r",
+							"\r",
+							"pm.variables.set(\"XCorrelationID\",moment().format((\"YYYYMMDDHHmmssSSS\")));\r",
+							"pm.variables.set(\"requestDate\",(moment().format((\"YYYY-MM-DDTHH:mm:ss.SSS\"))+\"Z\"));"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJ4NXQiOiJaREUzWW1RNFkyRmtZekprTmpNMk5EVmtZVE5oTkRSak16azFObVEyWXprelkyUTFaVFZqWVEiLCJraWQiOiJNVGRsTXpneFpqZGtNakk0WmpKbVlUZ3dNRFJpWWpNMU1tUmhOamxoTUdNME1XTmtPV05tT1RobU16VXlNMlUxTkRZNE5UWXhOMk01TW1SbU5XUTRPQV9SUzI1NiIsInR5cCI6ImF0K2p3dCIsImFsZyI6IlJTMjU2In0.eyJzdWIiOiJsb3ZhNjdAcHJvdG9ubWFpbC5jb20iLCJhdXQiOiJBUFBMSUNBVElPTiIsImF1ZCI6InlMdmVSdVVPc09scmNqUEVZMlVnZjhMOGhVa2EiLCJuYmYiOjE3NTgzNzMxODMsImF6cCI6InlMdmVSdVVPc09scmNqUEVZMlVnZjhMOGhVa2EiLCJzY29wZSI6IkVYVF9JTlRfTVZPTEFfU0NPUEUiLCJpc3MiOiJodHRwczpcL1wvZGV2ZWxvcGVyLm12b2xhLm1nXC9vYXV0aDJcL3Rva2VuIiwicmVhbG0iOnsic2lnbmluZ190ZW5hbnQiOiJjYXJib24uc3VwZXIifSwiZXhwIjoxNzU4Mzc2NzgzLCJpYXQiOjE3NTgzNzMxODMsImp0aSI6IjA0YWMxN2YyLTM2NTUtNGVmNC1hMzZmLWM4OWZmN2YzY2MzNCJ9.KAA0BlDj3AL-8qmhQkFMBN4YFsXFVmXHADFI_UAE5-G8nuS8D-Cmc00DchWGK7CB2tFvSAXX94nEAMd-zxvRob5U0JmEizR6w6jEcQRLJ6zjZxqRxF-G4gWcAsibDwVrXO8Rpr85bW0WbVB3rmTX8rHjaNLQzr2eZhEEeJWRvgk4EL96X5aRKssktbUmsd6MRuP-5GSTq46szbsj8jfKaZSI1gGNmK0wFUh_TPZgKVhKg9st6kPJTttkU3m8hWmfF9GwSkGQYpZSLTvYvaWKgb-PvXTzuZK_7gzuH1kO_ZSXxAXz-X3_T-7JZPtNnKHHfM9Hq4Qeof8OOo0fJgCD6Q",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [
+					{
+						"key": "version",
+						"value": "1.0",
+						"type": "text"
+					},
+					{
+						"key": "UserLanguage",
+						"value": "MG",
+						"type": "text"
+					},
+					{
+						"key": "X-CorrelationID",
+						"value": "{{XCorrelationID}}",
+						"type": "text"
+					},
+					{
+						"key": "X-Callback-URL",
+						"value": "",
+						"type": "text",
+						"disabled": true
+					},
+					{
+						"key": "Accept-Charset",
+						"value": "utf-8",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"amount\": \"100\",\r\n    \"currency\": \"Ar\",\r\n    \"descriptionText\": \"Client test 0349262379 Tasty Plastic Bacon\",\r\n    \"requestingOrganisationTransactionReference\": \"61120259\",\r\n    \"requestDate\": \"2024-10-12T07:40:28.692Z\",\r\n    \"originalTransactionReference\": \"81046102\",\r\n    \"debitParty\": [\r\n        {\r\n            \"key\": \"msisdn\",\r\n            \"value\": \"0349262379\"\r\n        }\r\n    ],\r\n    \"creditParty\": [\r\n        {\r\n            \"key\": \"msisdn\",\r\n            \"value\": \"0343500004\"\r\n        }\r\n    ],\r\n    \"metadata\": [\r\n        {\r\n            \"key\": \"partnerName\",\r\n            \"value\": \"TestMvola\"\r\n        },\r\n        {\r\n            \"key\": \"fc\",\r\n            \"value\": \"USD\"\r\n        },\r\n        {\r\n            \"key\": \"amountFc\",\r\n            \"value\": \"1\"\r\n        }\r\n    ]\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "https://api.mvola.mg/mvola/mm/transactions/type/merchantpay/1.0.0/",
+					"protocol": "https",
+					"host": [
+						"api",
+						"mvola",
+						"mg"
+					],
+					"path": [
+						"mvola",
+						"mm",
+						"transactions",
+						"type",
+						"merchantpay",
+						"1.0.0",
+						""
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "API Merchant Pay Status",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJ4NXQiOiJaREUzWW1RNFkyRmtZekprTmpNMk5EVmtZVE5oTkRSak16azFObVEyWXprelkyUTFaVFZqWVEiLCJraWQiOiJNVGRsTXpneFpqZGtNakk0WmpKbVlUZ3dNRFJpWWpNMU1tUmhOamxoTUdNME1XTmtPV05tT1RobU16VXlNMlUxTkRZNE5UWXhOMk01TW1SbU5XUTRPQV9SUzI1NiIsInR5cCI6ImF0K2p3dCIsImFsZyI6IlJTMjU2In0.eyJzdWIiOiJsb3ZhNjdAcHJvdG9ubWFpbC5jb20iLCJhdXQiOiJBUFBMSUNBVElPTiIsImF1ZCI6InlMdmVSdVVPc09scmNqUEVZMlVnZjhMOGhVa2EiLCJuYmYiOjE3NTgzNzMxODMsImF6cCI6InlMdmVSdVVPc09scmNqUEVZMlVnZjhMOGhVa2EiLCJzY29wZSI6IkVYVF9JTlRfTVZPTEFfU0NPUEUiLCJpc3MiOiJodHRwczpcL1wvZGV2ZWxvcGVyLm12b2xhLm1nXC9vYXV0aDJcL3Rva2VuIiwicmVhbG0iOnsic2lnbmluZ190ZW5hbnQiOiJjYXJib24uc3VwZXIifSwiZXhwIjoxNzU4Mzc2NzgzLCJpYXQiOjE3NTgzNzMxODMsImp0aSI6IjA0YWMxN2YyLTM2NTUtNGVmNC1hMzZmLWM4OWZmN2YzY2MzNCJ9.KAA0BlDj3AL-8qmhQkFMBN4YFsXFVmXHADFI_UAE5-G8nuS8D-Cmc00DchWGK7CB2tFvSAXX94nEAMd-zxvRob5U0JmEizR6w6jEcQRLJ6zjZxqRxF-G4gWcAsibDwVrXO8Rpr85bW0WbVB3rmTX8rHjaNLQzr2eZhEEeJWRvgk4EL96X5aRKssktbUmsd6MRuP-5GSTq46szbsj8jfKaZSI1gGNmK0wFUh_TPZgKVhKg9st6kPJTttkU3m8hWmfF9GwSkGQYpZSLTvYvaWKgb-PvXTzuZK_7gzuH1kO_ZSXxAXz-X3_T-7JZPtNnKHHfM9Hq4Qeof8OOo0fJgCD6Q",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [
+					{
+						"key": "Version",
+						"value": "1.0",
+						"type": "text"
+					},
+					{
+						"key": "X-CorrelationID",
+						"value": "e874a3f5-2185-44d1-90f0-2177762801db",
+						"type": "text"
+					},
+					{
+						"key": "UserLanguage",
+						"value": "FR",
+						"type": "text"
+					},
+					{
+						"key": "UserAccountIdentifier",
+						"value": "msisdn;0343500003",
+						"type": "text"
+					},
+					{
+						"key": "partnerName",
+						"value": "TestMVola",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "https://api.mvola.mg/mvola/mm/transactions/type/merchantpay/1.0.0/status/c028cbab-feb7-431c-b750-29893ad71606",
+					"protocol": "https",
+					"host": [
+						"api",
+						"mvola",
+						"mg"
+					],
+					"path": [
+						"mvola",
+						"mm",
+						"transactions",
+						"type",
+						"merchantpay",
+						"1.0.0",
+						"status",
+						"c028cbab-feb7-431c-b750-29893ad71606"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "API Transaction Details",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJ4NXQiOiJaREUzWW1RNFkyRmtZekprTmpNMk5EVmtZVE5oTkRSak16azFObVEyWXprelkyUTFaVFZqWVEiLCJraWQiOiJNVGRsTXpneFpqZGtNakk0WmpKbVlUZ3dNRFJpWWpNMU1tUmhOamxoTUdNME1XTmtPV05tT1RobU16VXlNMlUxTkRZNE5UWXhOMk01TW1SbU5XUTRPQV9SUzI1NiIsInR5cCI6ImF0K2p3dCIsImFsZyI6IlJTMjU2In0.eyJzdWIiOiJsb3ZhNjdAcHJvdG9ubWFpbC5jb20iLCJhdXQiOiJBUFBMSUNBVElPTiIsImF1ZCI6InlMdmVSdVVPc09scmNqUEVZMlVnZjhMOGhVa2EiLCJuYmYiOjE3NTgzNzMxODMsImF6cCI6InlMdmVSdVVPc09scmNqUEVZMlVnZjhMOGhVa2EiLCJzY29wZSI6IkVYVF9JTlRfTVZPTEFfU0NPUEUiLCJpc3MiOiJodHRwczpcL1wvZGV2ZWxvcGVyLm12b2xhLm1nXC9vYXV0aDJcL3Rva2VuIiwicmVhbG0iOnsic2lnbmluZ190ZW5hbnQiOiJjYXJib24uc3VwZXIifSwiZXhwIjoxNzU4Mzc2NzgzLCJpYXQiOjE3NTgzNzMxODMsImp0aSI6IjA0YWMxN2YyLTM2NTUtNGVmNC1hMzZmLWM4OWZmN2YzY2MzNCJ9.KAA0BlDj3AL-8qmhQkFMBN4YFsXFVmXHADFI_UAE5-G8nuS8D-Cmc00DchWGK7CB2tFvSAXX94nEAMd-zxvRob5U0JmEizR6w6jEcQRLJ6zjZxqRxF-G4gWcAsibDwVrXO8Rpr85bW0WbVB3rmTX8rHjaNLQzr2eZhEEeJWRvgk4EL96X5aRKssktbUmsd6MRuP-5GSTq46szbsj8jfKaZSI1gGNmK0wFUh_TPZgKVhKg9st6kPJTttkU3m8hWmfF9GwSkGQYpZSLTvYvaWKgb-PvXTzuZK_7gzuH1kO_ZSXxAXz-X3_T-7JZPtNnKHHfM9Hq4Qeof8OOo0fJgCD6Q",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [
+					{
+						"key": "Version",
+						"value": "1.0",
+						"type": "text"
+					},
+					{
+						"key": "X-CorrelationID",
+						"value": "e874a3f5-2185-44d1-90f0-2177762801db",
+						"type": "text"
+					},
+					{
+						"key": "UserLanguage",
+						"value": "FR",
+						"type": "text"
+					},
+					{
+						"key": "UserAccountIdentifier",
+						"value": "msisdn;0343500004",
+						"type": "text"
+					},
+					{
+						"key": "partnerName",
+						"value": "TestMVola",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": ""
+				},
+				"url": {
+					"raw": "https://api.mvola.mg/mvola/mm/transactions/type/merchantpay/1.0.0/658759649",
+					"protocol": "https",
+					"host": [
+						"api",
+						"mvola",
+						"mg"
+					],
+					"path": [
+						"mvola",
+						"mm",
+						"transactions",
+						"type",
+						"merchantpay",
+						"1.0.0",
+						"658759649"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}
